@@ -68,9 +68,6 @@ All commands are run from the root of the project, from a terminal:
 | `yarn build`                   | Build your production site to `./dist/`          |
 | `yarn preview`                 | Preview your build locally, before deploying     |
 | `yarn astro ...`               | Run CLI commands like `astro add`, `astro check` |
-| `yarn prepare-release:patch`   | Prepare a patch release                          |
-| `yarn prepare-release:minor`   | Prepare a minor release                          |
-| `yarn prepare-release:major`   | Prepare a major release                          |
 
 ## 🎨 Brand Identity
 
@@ -82,8 +79,9 @@ The visual identity of Código Obsidiana is characterized by:
   - Action elements: Cool blues (`#4CA5FF`, `#5FBCFF`)
   - Signature accent: Obsidian-orange (`#FF8357`)
 - **Typography**:
-  - Headlines: `Playfair Display` - elegant serif
+  - Headlines: `Fraunces` - variable editorial serif
   - Body: `Inter` - clean, technical sans-serif
+  - Code and labels: `JetBrains Mono`
 
 ## 👀 Want to Learn More?
 

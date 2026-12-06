@@ -6,12 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 | Command | Purpose |
 |---------|---------|
+| `yarn install` | Install dependencies (needs `GITHUB_TOKEN` for the private `@codigo-obsidiana` scope) |
 | `yarn dev` | Start local development server at `localhost:4321` |
 | `yarn build` | Build production site to `./dist/` directory |
 | `yarn preview` | Preview the built site locally |
-| `yarn prepare-release:patch ISSUE_ID` | Prepare patch release with automated changelog and git workflow |
-| `yarn prepare-release:minor ISSUE_ID` | Prepare minor release with automated changelog and git workflow |
-| `yarn prepare-release:major ISSUE_ID` | Prepare major release with automated changelog and git workflow |
+| `yarn astro ...` | Run Astro CLI commands (`astro check`, `astro add`, ...) |
+
+Releases are not a `yarn` script: they use the global `release-cli` (see "Release Management").
 
 **Important**: Always run `yarn build` before committing - the pre-commit hook enforces this automatically.
 
@@ -23,6 +24,7 @@ This is a **bilingual Astro static site** (English/Spanish) with the following k
 - **Bilingual Content Collections**: `/src/content/blog/{en,es}/` and `/src/content/projects/{en,es}/`
 - **I18n Structure**: Language-specific routing (`/pages/en/`, `/pages/es/`) with centralized translations in `/src/i18n/languages/`
 - **Content Types**: Blog posts and projects are Markdown files with Zod-validated frontmatter (`src/content.config.ts`), read through `src/lib/content.ts`. There is no CMS (Strapi was removed in v3.3).
+- **RSS**: `src/pages/[lang]/rss.xml.ts` builds `/es/rss.xml` and `/en/rss.xml` from the same collection (drafts excluded); `MainLayout` links the current language's feed in `<head>` and the footer.
 - **Slugs**: the file name is the slug; `en` and `es` files must share it. Posts are sorted by `publishDate` desc, so give same-day posts different times to fix their order.
 
 ### Component Organization
@@ -33,7 +35,7 @@ This is a **bilingual Astro static site** (English/Spanish) with the following k
 - **Custom Tokens**: Uses `@codigo-obsidiana/design-tokens` package (private GitHub registry)
 - **Theme System**: DaisyUI themes (`obsidiana-light`, `obsidiana-dark`) with CSS custom properties
 - **Brand Colors**: Obsidian orange `#FF8357`, cool blues `#4CA5FF`/`#5FBCFF`, dark bases `#0f1923`/`#2c3844`
-- **Typography**: Playfair Display (headlines), Inter (body)
+- **Typography**: Fraunces (headlines), Inter (body), JetBrains Mono (code and labels), self-hosted via `@fontsource-variable/*`
 
 ### Technical Stack
 - **Astro 5.17**: Static site generator with React integration
@@ -60,9 +62,24 @@ This is a **bilingual Astro static site** (English/Spanish) with the following k
 - Follow language-specific routing patterns in `/pages/`
 
 ### Release Management
-- Use automated release scripts instead of manual version bumping
-- Scripts handle changelog generation, git branching, and version updates
-- Always provide an ISSUE_ID when preparing releases
+
+Releases use the globally installed `release-cli` (pnpm global, `~/Library/pnpm/release-cli`; source in `factorai-libs/packages/release-cli`). The old `scripts/prepare-release.js` and its `yarn prepare-release:*` scripts were removed on purpose: do not reintroduce them.
+
+1. Feature branch → PR to `develop` (merge commit, not squash).
+2. Review `develop` on its Vercel deploy.
+3. With `develop` checked out and up to date, run `release-cli` as a dry run first, then the same command with `-x --ci`. The release branch is created from the current HEAD; `--base-branch` is only the PR target, so it must be `main` (`develop` would open the release PR against develop).
+
+   ```bash
+   release-cli release --type <patch|minor|major> --issue-id OBSIDIANA-<NNN> --base-branch main
+   release-cli release --type <patch|minor|major> --issue-id OBSIDIANA-<NNN> --base-branch main -x --ci
+   ```
+
+   It creates `release/<type>-<issueId>`, bumps `package.json`, updates `CHANGELOG.md`, commits `chore(release): codigo-obsidiana@<version>`, pushes and opens the PR to `main`.
+4. Any uncommitted or untracked file blocks the release: keep local-only files in `.git/info/exclude`.
+5. Merge the release PR to `main` (merge commit). Vercel deploys production (`www.codigo-obsidiana.dev`).
+6. Create the GitHub release `vX.Y.Z` on the `main` merge commit, with notes generated from the previous tag, marked as latest (`release-cli` does not create tags or releases).
+
+Commits and PRs in this repo follow Conventional Commits and carry no AI attribution trailers.
 
 ## Package Management
 - Uses Yarn with private GitHub registry for `@codigo-obsidiana` scope
