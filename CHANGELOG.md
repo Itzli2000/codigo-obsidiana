@@ -1,3 +1,19 @@
+# Changelog
+
+## [3.4.0] - 2026-12-06
+
+### Documentation
+
+- describe brand colors from design tokens instead of old hex values (48e70af)
+
+### Chores
+
+- **tooling**: retire prepare-release script for release-cli (85f2e6b)
+
+### Features
+
+- **blog**: add RSS feeds per language (badfef4)
+
 ### 3.3.0 (2026-11-23)
 
 ##### Build System / Dependencies
