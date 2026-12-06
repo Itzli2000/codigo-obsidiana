@@ -67,7 +67,7 @@ This is a **bilingual Astro static site** (English/Spanish) with the following k
 Releases use the globally installed `release-cli` (pnpm global, `~/Library/pnpm/release-cli`; source in `factorai-libs/packages/release-cli`). The old `scripts/prepare-release.js` and its `yarn prepare-release:*` scripts were removed on purpose: do not reintroduce them.
 
 1. Feature branch → PR to `develop` (merge commit, not squash).
-2. Review `develop` on its Vercel deploy.
+2. Review `develop` on its Vercel deploy. `vercel.json` (`git.deploymentEnabled`) only deploys `main` and `develop`, so feature and release branches get no preview: verify PRs with a local `yarn build` / `yarn preview`.
 3. With `develop` checked out and up to date, run `release-cli` as a dry run first, then the same command with `-x --ci`. The release branch is created from the current HEAD; `--base-branch` is only the PR target, so it must be `main` (`develop` would open the release PR against develop).
 
    ```bash
