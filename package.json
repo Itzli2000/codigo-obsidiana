@@ -1,21 +1,19 @@
 {
   "name": "codigo-obsidiana",
   "type": "module",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "private": true,
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "prepare-release:patch": "node scripts/prepare-release.js --patch",
-    "prepare-release:minor": "node scripts/prepare-release.js --minor",
-    "prepare-release:major": "node scripts/prepare-release.js --major",
     "prepare": "husky"
   },
   "dependencies": {
     "@astrojs/mdx": "4.3.13",
     "@astrojs/react": "4.4.2",
+    "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.0",
     "@codigo-obsidiana/design-tokens": "^2.1.0",
     "@fontsource-variable/fraunces": "5.3.0",
@@ -37,12 +35,8 @@
     "@astrojs/check": "^0.9.8",
     "@iconify-json/mdi": "^1.2.3",
     "@tailwindcss/typography": "^0.5.16",
-    "@types/generate-changelog": "^1.8.3",
     "@types/marked": "^6.0.0",
-    "@types/shelljs": "^0.8.16",
-    "generate-changelog": "^1.8.0",
     "husky": "^9.1.7",
-    "shelljs": "^0.10.0",
     "typescript": "^6.0.2"
   }
 }

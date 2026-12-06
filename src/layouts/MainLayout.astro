@@ -69,6 +69,7 @@ const topics = lang === 'es' ? topicsEs : topicsEn;
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${t("blog.title")} | Código Obsidiana`} href={new URL(`/${lang}/rss.xml`, siteUrl).href} />
 
     {tags && tags.length > 0 && (
       <meta name="keywords" content={tags.join(", ")} />
@@ -146,7 +147,7 @@ const topics = lang === 'es' ? topicsEs : topicsEn;
           <ul class="footer-list">
             <li><a href={NETWORK.GITHUB} target="_blank" rel="noopener">GitHub ↗</a></li>
             <li><a href={NETWORK.LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a></li>
-            <li><a href={`/${lang}/blog`}>RSS ↗</a></li>
+            <li><a href={`/${lang}/rss.xml`} type="application/rss+xml">{t("footer.rss")}</a></li>
           </ul>
         </div>
       </div>

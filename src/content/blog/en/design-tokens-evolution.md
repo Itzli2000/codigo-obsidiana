@@ -224,7 +224,5 @@ const getBrandTokens = async (brand: 'obsidiana' | 'ixiptla') => {
 
 ## Links
 
-- [Repository](https://github.com/codigo-obsidiana/co-design-system/tree/main/packages/libs/design-tokens)
+- [Repository](https://github.com/codigo-obsidiana/toolkit)
 - [OKLCH Color Space Reference](https://oklch.com/)
-- [Coming soon
-    Style Dictionary Documentation](https://www.codigo-obsidiana.dev/en/style-dictionary)
