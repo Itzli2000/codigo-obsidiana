@@ -340,7 +340,5 @@ const applyTheme = (theme: 'light' | 'dark') => {
 
 ## Enlaces
 
-- [Repositorio](https://github.com/codigo-obsidiana/co-design-system/tree/main/packages/libs/design-tokens)
+- [Repositorio](https://github.com/codigo-obsidiana/toolkit)
 - [Referencia del Espacio de Color OKLCH](https://oklch.com/)
-- [Próximamente
-    Documentación de Style Dictionary](https://www.codigo-obsidiana.dev/es/style-dictionary)
