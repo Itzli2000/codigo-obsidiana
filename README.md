@@ -73,11 +73,11 @@ All commands are run from the root of the project, from a terminal:
 
 The visual identity of Código Obsidiana is characterized by:
 
-- **Dark, minimal, editorial aesthetic**
-- **Color palette**: 
-  - Base backgrounds: `#0f1923` and `#2c3844`
-  - Action elements: Cool blues (`#4CA5FF`, `#5FBCFF`)
-  - Signature accent: Obsidian-orange (`#FF8357`)
+- **Minimal, editorial aesthetic** in light (default) and dark themes that follow the system preference
+- **Color palette** (from `@codigo-obsidiana/design-tokens`, defined in OKLCH):
+  - Base backgrounds: cool gray-blues (`oklch(98% 0.014 261.3)` light, `oklch(22.3% 0.014 261.3)` dark)
+  - Signature accent: Obsidian-orange (`oklch(70.3% 0.16 35)`), with a terracotta call to action (`#b0391b`) in the light theme
+  - Action elements: cool blues (`oklch(72.6% 0.21 245)`, `oklch(78.3% 0.22 246)`)
 - **Typography**:
   - Headlines: `Fraunces` - variable editorial serif
   - Body: `Inter` - clean, technical sans-serif

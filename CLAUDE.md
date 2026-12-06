@@ -34,7 +34,8 @@ This is a **bilingual Astro static site** (English/Spanish) with the following k
 ### Design System Integration
 - **Custom Tokens**: Uses `@codigo-obsidiana/design-tokens` package (private GitHub registry)
 - **Theme System**: DaisyUI themes (`obsidiana-light`, `obsidiana-dark`) with CSS custom properties
-- **Brand Colors**: Obsidian orange `#FF8357`, cool blues `#4CA5FF`/`#5FBCFF`, dark bases `#0f1923`/`#2c3844`
+- **Brand Colors**: come from `@codigo-obsidiana/design-tokens` (OKLCH), mapped in `src/styles/global.css`; don't hardcode hex values. Cool gray-blue bases (hue ~261, `--color-base-100/200`), obsidian-orange accent (`--color-accent`, `oklch(70.3% 0.16 35)`; light theme uses `#f0623f` for large display italics), blues for primary/secondary (`oklch(72.6% 0.21 245)` / `oklch(78.3% 0.22 246)`).
+- **Text-safe colors**: small orange text uses `--color-accent-text`, labels use `--color-muted`, and filled CTAs use `--color-cta` (terracotta `#b0391b` with white text in light, orange with dark ink in dark). Every text color must pass 4.5:1 on all three base surfaces.
 - **Typography**: Fraunces (headlines), Inter (body), JetBrains Mono (code and labels), self-hosted via `@fontsource-variable/*`
 
 ### Technical Stack
