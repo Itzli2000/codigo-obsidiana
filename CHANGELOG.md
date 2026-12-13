@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.5.0] - 2026-12-13
+
+### Features
+
+- **blog**: set the cover of the Strapi post (cd21de2)
+- **blog**: add the English version of the Strapi post (44e61f3)
+- **blog**: publish the Strapi post on develop (922276c)
+- **blog**: add figure components and the Strapi post draft (ce494f4)
+
+### Chores
+
+- **vercel**: deploy only main and develop (39c35f2)
+
+
 ## [3.4.0] - 2026-12-06
 
 ### Documentation
