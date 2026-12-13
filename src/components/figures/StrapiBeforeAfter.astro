@@ -1,0 +1,80 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import type { Lang } from "../../types/language";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const k = (key: string) => t(`figures.strapiBeforeAfter.${key}`);
+
+// Three nodes per panel, 58 tall, 56 apart: the two panels line up row by row.
+const NODE_Y = [8, 122, 236];
+const panels = (["before", "after"] as const).map((id) => ({
+  id,
+  label: k(`${id}.label`),
+  desc: k(`${id}.desc`),
+  nodes: [
+    [k(`${id}.source`), k(`${id}.sourceSub`)],
+    [k(`${id}.build`), k(`${id}.buildSub`)],
+    [k(`${id}.site`), k(`${id}.siteSub`)],
+  ],
+  edges: [k(`${id}.edge1`), k(`${id}.edge2`)],
+  fetch: id === "before" ? k("before.fetch") : null,
+}));
+---
+
+<style is:inline>
+.fsba{margin:2.5rem 0}
+.fsba .fig-panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fsba .fig-panel{border:1px solid var(--color-base-300);border-radius:10px;padding:14px 10px 10px;background:var(--color-base-100)}
+.fsba .fig-label{margin:0 0 8px 8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-muted)}
+.fsba .fig-after .fig-label{color:var(--color-accent-text)}
+.fsba svg{display:block;width:100%;height:auto}
+.fsba .fig-node{fill:var(--color-base-200);stroke:var(--color-base-300)}
+.fsba .fig-title{font-family:var(--font-body);font-size:15px;font-weight:600;fill:var(--color-base-content)}
+.fsba .fig-sub{font-family:var(--font-mono);font-size:12px;fill:var(--color-muted)}
+.fsba .fig-key{fill:var(--color-accent-text)}
+.fsba .fig-edge{fill:none;stroke:var(--color-muted);stroke-width:1.5}
+.fsba .fig-head{fill:var(--color-muted)}
+.fsba .fig-fetch{stroke:var(--color-accent-text);stroke-dasharray:4 4}
+.fsba .fig-fetch-head{fill:var(--color-accent-text)}
+.fsba figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--color-muted)}
+@media (max-width:760px){.fsba .fig-panels{grid-template-columns:1fr}}
+</style>
+
+<figure class="fsba">
+  <div class="fig-panels">
+    {panels.map((panel) => (
+      <div class={`fig-panel fig-${panel.id}`}>
+        <p class="fig-label" aria-hidden="true">{panel.label}</p>
+        <svg viewBox="0 0 320 302" role="img" aria-label={panel.desc}>
+          {panel.nodes.map(([title, sub], i) => (
+            <g>
+              <rect x="8" y={NODE_Y[i]} width="304" height="58" rx="6" class="fig-node" />
+              <text x="24" y={NODE_Y[i] + 25} class="fig-title">{title}</text>
+              <text x="24" y={NODE_Y[i] + 45} class={i === 1 ? "fig-sub fig-key" : "fig-sub"}>{sub}</text>
+            </g>
+          ))}
+          {panel.edges.map((label, i) => (
+            <g>
+              <path d={`M48 ${NODE_Y[i] + 58}V${NODE_Y[i + 1] - 4}`} class="fig-edge" />
+              <path d={`M42 ${NODE_Y[i + 1] - 10}l6 8 6-8z`} class="fig-head" />
+              <text x="62" y={NODE_Y[i] + 90} class="fig-sub">{label}</text>
+            </g>
+          ))}
+          {panel.fetch && (
+            <g>
+              <path d={`M272 ${NODE_Y[1]}V${NODE_Y[0] + 62}`} class="fig-edge fig-fetch" />
+              <path d={`M266 ${NODE_Y[0] + 68}l6-8 6 8z`} class="fig-head fig-fetch-head" />
+              <text x="260" y={NODE_Y[0] + 106} text-anchor="end" class="fig-sub fig-key">{panel.fetch}</text>
+            </g>
+          )}
+        </svg>
+      </div>
+    ))}
+  </div>
+  <figcaption>{k("caption")}</figcaption>
+</figure>
