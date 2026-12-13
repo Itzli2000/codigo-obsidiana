@@ -7,7 +7,7 @@ tags: ["astro", "strapi", "cms", "markdown"]
 author: "Ariel Molina"
 readingTime: 5
 image: "cover.webp"
-draft: true
+draft: false
 ---
 
 En marzo escribí [cómo moví este sitio de archivos MDX a Strapi](/es/blog/astro-strapi-migration). El argumento era razonable: si cada post es un commit, la fricción de abrir un editor de código termina matando el hábito de escribir. Ese post sigue publicado porque fue una decisión real, tomada con lo que sabía entonces.
