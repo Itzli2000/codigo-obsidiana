@@ -6,7 +6,7 @@ updated: null
 tags: ["astro", "strapi", "cms", "markdown"]
 author: "Ariel Molina"
 readingTime: 5
-image: "cover.webp"
+image: "strapi-back-to-markdown.webp"
 draft: false
 ---
 
