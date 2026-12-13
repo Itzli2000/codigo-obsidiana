@@ -1,11 +1,31 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-import { Marked, type Tokens } from "marked";
+import { Marked, type TokenizerAndRendererExtension, type Tokens } from "marked";
 
 function escapeAttr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
+const FIGURE_MARKER = /^::figure\[([a-z0-9-]+)\][ \t]*(?:\n+|$)/;
+const FIGURE_COMMENT = /<!--figure:([a-z0-9-]+)-->\n?/;
+
+/** Block marker `::figure[id]` on its own line; rendered as `<!--figure:id-->` for `splitFigures`. */
+const figureMarker: TokenizerAndRendererExtension = {
+  name: "figureMarker",
+  level: "block",
+  start(src) {
+    return src.match(/^::figure\[/m)?.index;
+  },
+  tokenizer(src) {
+    const match = FIGURE_MARKER.exec(src);
+    if (match) return { type: "figureMarker", raw: match[0], id: match[1] };
+  },
+  renderer(token) {
+    return `<!--figure:${token.id}-->\n`;
+  },
+};
+
 const markdown = new Marked({
+  extensions: [figureMarker],
   renderer: {
     image({ href, title, text }: Tokens.Image): string {
       const titleAttr = title ? ` title="${escapeAttr(title)}"` : "";
@@ -17,6 +37,16 @@ const markdown = new Marked({
 /** Renders a post or project Markdown body to HTML; body images load lazily since the cover is the LCP. */
 export async function renderMarkdown(body: string): Promise<string> {
   return markdown.parse(body);
+}
+
+export type BodyPart = { type: "html"; html: string } | { type: "figure"; id: string };
+
+/** Splits rendered HTML at `<!--figure:id-->` markers; a body without markers is one html part. */
+export function splitFigures(html: string): BodyPart[] {
+  const pieces = html.split(FIGURE_COMMENT);
+  return pieces
+    .map((piece, i): BodyPart => (i % 2 === 1 ? { type: "figure", id: piece } : { type: "html", html: piece }))
+    .filter((part) => part.type === "figure" || part.html !== "");
 }
 
 /** A blog post from the `blog` content collection, flattened with its locale and slug. */

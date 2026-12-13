@@ -139,5 +139,35 @@
     "toggleMenu": "Open or close the menu",
     "skipToContent": "Skip to content",
     "contact": "Contact"
+  },
+  "figures": {
+    "strapiBeforeAfter": {
+      "caption": "Figure 1. The publishing flow before and after leaving Strapi. Before, the build depended on an external API; now everything comes from the repository.",
+      "before": {
+        "label": "Before · Strapi, Mar–Nov 2026",
+        "desc": "Before: Strapi Cloud sends a webhook on publish. The Vercel build fetches the posts from the API and retries when it returns 5xx. Then it deploys the static site.",
+        "source": "Strapi Cloud",
+        "sourceSub": "visual editor + REST API",
+        "edge1": "webhook on publish",
+        "fetch": "GET /api",
+        "build": "Vercel build",
+        "buildSub": "retries when the API returns 5xx",
+        "edge2": "deploy",
+        "site": "Static site",
+        "siteSub": "codigo-obsidiana.dev"
+      },
+      "after": {
+        "label": "After · Markdown, since Nov 2026",
+        "desc": "After: posts are Markdown files in the repository. Every commit goes through the pre-commit hook, which runs yarn build. The Vercel build validates with zod, with no external API, and deploys the static site.",
+        "source": "Markdown in the repo",
+        "sourceSub": "src/content/blog/{es,en}",
+        "edge1": "commit · pre-commit: yarn build",
+        "build": "Vercel build",
+        "buildSub": "validates with zod, no API",
+        "edge2": "deploy",
+        "site": "Static site",
+        "siteSub": "codigo-obsidiana.dev"
+      }
+    }
   }
 }

@@ -4,13 +4,16 @@ import Prose from "../../../components/prose/Prose.astro";
 import MainLayout from "../../../layouts/MainLayout.astro";
 import { getLangFromUrl } from "../../../i18n/utils";
 import { CDN, TYPE } from "../../../constants/cdn";
-import { getBlogPosts, getBlogPost, renderMarkdown } from "../../../lib/content";
+import { getBlogPosts, getBlogPost, renderMarkdown, splitFigures } from "../../../lib/content";
+import { figures } from "../../../components/figures/registry";
 import type { Lang } from "../../../types/language";
 
 export async function getStaticPaths() {
+  // Drafts get a page only in `astro dev` or with SHOW_DRAFTS=true (local checks); never in listings or RSS.
+  const excludeDrafts = !(import.meta.env.DEV || process.env.SHOW_DRAFTS === "true");
   const [enPosts, esPosts] = await Promise.all([
-    getBlogPosts("en"),
-    getBlogPosts("es"),
+    getBlogPosts("en", { excludeDrafts }),
+    getBlogPosts("es", { excludeDrafts }),
   ]);
 
   const allSlugs = new Set([
@@ -33,7 +36,12 @@ if (!post) {
   return Astro.redirect("/404");
 }
 
-const htmlBody = await renderMarkdown(post.body);
+const bodyParts = splitFigures(await renderMarkdown(post.body));
+for (const part of bodyParts) {
+  if (part.type === "figure" && !figures[part.id]) {
+    throw new Error(`Unknown figure "${part.id}" in blog/${lang}/${slug}`);
+  }
+}
 
 function formatDate(date: string): string {
   const d = new Date(date);
@@ -128,7 +136,11 @@ function formatDate(date: string): string {
   <div class="art-body">
     <div class="art-body-inner">
       <Prose>
-        <Fragment set:html={htmlBody} />
+        <Fragment>{bodyParts.map((part) => {
+          if (part.type === "html") return <Fragment set:html={part.html} />;
+          const Figure = figures[part.id];
+          return <Figure lang={lang} />;
+        })}</Fragment>
       </Prose>
     </div>
   </div>
