@@ -1,0 +1,12 @@
+name: Release
+
+# Creates the tag and the GitHub release when a new version reaches main.
+on:
+  push:
+    branches: [main]
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    uses: codigo-obsidiana/toolkit/.github/workflows/release-on-main.yml@release-workflow-v1
