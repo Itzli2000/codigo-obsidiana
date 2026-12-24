@@ -27,6 +27,7 @@ const t = useTranslations(lang);
           data-title={`${seriesName} ${post.title}`.toLowerCase()}
           data-excerpt={post.description.toLowerCase()}
           data-tag={post.tags[0] ?? ""}
+          data-in-series
         >
           <span class="part-num">{String(post.series!.part).padStart(2, "0")}</span>
           <span class="part-title">{post.title}</span>

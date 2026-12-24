@@ -18,6 +18,7 @@
     "subtitle": "Reflexiones, ideas y exploraciones sobre desarrollo frontend y más allá."
   },
   "series": {
+    "filter": "Series",
     "label": "Serie",
     "part": "parte",
     "partTitle": "Parte",

@@ -30,6 +30,10 @@ function formatDate(date: string): string {
   return `${y} · ${m} · ${day}`;
 }
 
+// With a single series the filter would leave one entry, so it waits for the second.
+// It takes the place of one tag: together they fill two lines on phones.
+const showSeriesFilter = entries.filter((entry) => entry.type === "series").length > 1;
+
 // Filter chips use the first tag of each post, most frequent first.
 // Tags are English code labels in both locales.
 const tagCounts = new Map<string, number>();
@@ -39,7 +43,7 @@ for (const p of posts) {
 }
 const allTags = [...tagCounts.entries()]
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-  .slice(0, 6)
+  .slice(0, showSeriesFilter ? 5 : 6)
   .map(([tag]) => tag);
 
 const title =
@@ -142,6 +146,9 @@ const description =
         <button class="blog-tag active" data-tag="all" aria-pressed="true">
           {lang === "es" ? "Todos" : "All"}
         </button>
+        {showSeriesFilter && (
+          <button class="blog-tag" data-tag="@series" aria-pressed="false">{t("series.filter")}</button>
+        )}
         {allTags.map((tag) => (
           <button class="blog-tag" data-tag={tag} aria-pressed="false">{tag}</button>
         ))}
@@ -199,6 +206,7 @@ const description =
               data-title={(post.series ? `${label} ${post.title}` : post.title).toLowerCase()}
               data-excerpt={(post.description ?? "").toLowerCase()}
               data-tag={post.tags?.[0] ?? ""}
+              data-in-series={post.series ? "" : undefined}
             >
               <span class="ptrow-date">
                 {post.publishDate ? formatDate(post.publishDate) : "—"}
@@ -229,6 +237,7 @@ const description =
 
   if (!tagsEl || !searchInput || !table) throw new Error("Blog filter elements missing");
 
+  const SERIES_FILTER = "@series";
   let activeTag = "all";
   let searchQuery = "";
 
@@ -240,14 +249,17 @@ const description =
     let visible = 0;
     rows.forEach((row) => {
       const text = `${row.dataset.title ?? ""} ${row.dataset.excerpt ?? ""}`;
-      const matchesTag = activeTag === "all" || row.dataset.tag === activeTag;
+      const matchesTag =
+        activeTag === "all" ||
+        (activeTag === SERIES_FILTER ? "inSeries" in row.dataset : row.dataset.tag === activeTag);
       const matchesSearch = !query || text.includes(query);
       const show = matchesTag && matchesSearch;
       row.style.display = show ? "" : "none";
       if (show) visible++;
     });
-    // A series stays while any of its parts matches, and opens so the match can be seen
-    const isFiltering = activeTag !== "all" || query !== "";
+    // A series stays while any of its parts matches, and opens so the match can be seen.
+    // The series filter alone matches every part, so it leaves them folded.
+    const isFiltering = (activeTag !== "all" && activeTag !== SERIES_FILTER) || query !== "";
     table!.querySelectorAll<HTMLDetailsElement>(".series-group").forEach((group) => {
       const hasMatch = [...group.querySelectorAll<HTMLElement>(".series-part")].some((part) => part.style.display !== "none");
       group.style.display = hasMatch ? "" : "none";
