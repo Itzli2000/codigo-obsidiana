@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.6.0] - 2026-12-24
+
+### Bug Fixes
+
+- **blog**: align the parts count with the other rows (f440295)
+
+### Features
+
+- **blog**: add a series filter once there are two series (0d10d0c)
+- **blog**: group posts into series (06c8e4a)
+
+### Chores
+
+- drop develop and release from one PR to main (ce5ea9f)
+
+
 ## [3.5.1] - 2026-12-23
 
 ### CI

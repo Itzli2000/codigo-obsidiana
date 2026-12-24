@@ -26,6 +26,7 @@ This is a **bilingual Astro static site** (English/Spanish) with the following k
 - **Content Types**: Blog posts and projects are Markdown files with Zod-validated frontmatter (`src/content.config.ts`), read through `src/lib/content.ts`. There is no CMS (Strapi was removed in v3.3).
 - **RSS**: `src/pages/[lang]/rss.xml.ts` builds `/es/rss.xml` and `/en/rss.xml` from the same collection (drafts excluded); `MainLayout` links the current language's feed in `<head>` and the footer.
 - **Slugs**: the file name is the slug; `en` and `es` files must share it. Posts are sorted by `publishDate` desc, so give same-day posts different times to fix their order.
+- **Series**: a post joins a series with `series: { id: "<id>", part: <n> }`, the same in `es` and `en`; name and description live in `src/content/series/{lang}/<id>.json`. `part` is the reading order and may differ from the dates. The blog list folds a series into one entry from 2 published parts on, and drafts are never announced or linked. The build fails on an unknown series, a repeated part or a mismatch between languages (`src/lib/series.ts`).
 
 ### Component Organization
 - **Feature-based Components**: Organized by purpose (`/components/home/`, `/components/about/`, `/components/Navigation/`)

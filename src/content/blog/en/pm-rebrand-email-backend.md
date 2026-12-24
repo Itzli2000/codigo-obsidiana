@@ -4,6 +4,7 @@ description: "When the frontend rolled out the new visual identity, the transact
 publishDate: "2026-06-17T06:00:00.000Z"
 updated: null
 tags: ["PM", "Cross-team", "Design System", "Rebrand 2026"]
+series: { id: "rebrand-2026", part: 6 }
 author: "Ariel Molina"
 readingTime: 8
 image: "pm-no-manual.webp"

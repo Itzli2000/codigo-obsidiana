@@ -1,0 +1,90 @@
+---
+import SeriesParts from "./SeriesParts.astro";
+import type { Post } from "../../lib/content";
+import type { Series } from "../../lib/series";
+import { useTranslations } from "../../i18n/utils";
+import type { Lang } from "../../types/language";
+
+interface Props {
+  lang: Lang;
+  series: Series;
+  parts: Post[];
+  currentSlug: string;
+}
+
+const { lang, series, parts, currentSlug } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<details class="series-index">
+  <summary>
+    <span>
+      <span class="index-label">{t("series.label")}</span>
+      <span class="index-name">{series.name}</span>
+    </span>
+    <span class="index-count">{parts.length} {t("series.parts")} <span class="index-sign" aria-hidden="true"></span></span>
+  </summary>
+  <SeriesParts lang={lang} seriesName={series.name} parts={parts} currentSlug={currentSlug} />
+</details>
+
+<style>
+  .series-index {
+    margin-bottom: 56px;
+    border-top: 1px solid var(--color-base-300);
+    border-bottom: 1px solid var(--color-base-300);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 0;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+
+  .index-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+    margin-right: 12px;
+  }
+
+  .index-name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .index-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  .index-sign {
+    display: inline-block;
+    width: 1em;
+    text-align: center;
+    color: var(--color-accent-text);
+  }
+  .index-sign::before { content: "+"; }
+  .series-index[open] .index-sign::before { content: "–"; }
+
+  /* Narrow phones: label above the name, so the name stays on one line */
+  @media (max-width: 400px) {
+    .index-label {
+      display: block;
+      margin: 0 0 8px;
+    }
+  }
+</style>

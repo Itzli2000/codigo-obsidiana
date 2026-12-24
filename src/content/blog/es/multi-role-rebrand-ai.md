@@ -4,6 +4,7 @@ description: "4 semanas, 3 roles simultáneos, 1 dev + AI. Este es el post que c
 publishDate: "2026-06-17T12:00:00.000Z"
 updated: null
 tags: ["AI", "Architecture", "Methodology", "Rebrand 2026"]
+series: { id: "rebrand-2026", part: 7 }
 author: "Ariel Molina"
 readingTime: 10
 image: "multi-rol-ai.webp"

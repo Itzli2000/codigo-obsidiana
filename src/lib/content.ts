@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { assertValidSeries } from "./series";
 import { Marked, type TokenizerAndRendererExtension, type Tokens } from "marked";
 
 function escapeAttr(value: string): string {
@@ -63,6 +64,8 @@ export interface Post {
   readingTime: number | null;
   image: string;
   draft: boolean;
+  /** Series the post belongs to and its place in the reading order, which may differ from the date order. */
+  series?: { id: string; part: number };
 }
 
 /** A project from the `projects` content collection, flattened with its locale and slug. */
@@ -109,9 +112,10 @@ export async function getBlogPosts(
   options: { excludeDrafts?: boolean } = {}
 ): Promise<Post[]> {
   const excludeDrafts = options.excludeDrafts !== false;
-  const entries = await getCollection("blog");
-  return entries
-    .map(toPost)
+  const [entries, series] = await Promise.all([getCollection("blog"), getCollection("series")]);
+  const posts = entries.map(toPost);
+  assertValidSeries(posts, new Set(series.map(({ id }) => id)));
+  return posts
     .filter((p) => p.locale === locale && (!excludeDrafts || !p.draft))
     .sort(byPublishDateDesc);
 }

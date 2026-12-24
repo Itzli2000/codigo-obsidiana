@@ -4,6 +4,7 @@ description: "We audited 105 Storybook stories with axe-core and found that 67.6
 publishDate: "2026-05-23T12:00:00.000Z"
 updated: null
 tags: ["Frontend", "Accessibility", "Design System", "Architecture", "Rebrand 2026"]
+series: { id: "rebrand-2026", part: 2 }
 author: "Ariel Molina"
 readingTime: 8
 image: "audit.webp"

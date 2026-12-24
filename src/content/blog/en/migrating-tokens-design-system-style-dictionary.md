@@ -4,6 +4,7 @@ description: "We executed the full token migration of a design system with 8 cat
 publishDate: "2026-05-23T06:00:00.000Z"
 updated: null
 tags: ["TypeScript", "Design System", "Architecture", "Rebrand 2026"]
+series: { id: "rebrand-2026", part: 3 }
 author: "Ariel Molina"
 readingTime: 8
 image: "tokens-migration.webp"

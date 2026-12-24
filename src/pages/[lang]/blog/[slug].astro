@@ -2,9 +2,12 @@
 import { Image } from "astro:assets";
 import Prose from "../../../components/prose/Prose.astro";
 import MainLayout from "../../../layouts/MainLayout.astro";
-import { getLangFromUrl } from "../../../i18n/utils";
+import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
 import { CDN, TYPE } from "../../../constants/cdn";
 import { getBlogPosts, getBlogPost, renderMarkdown, splitFigures } from "../../../lib/content";
+import { adjacentParts, getSeries, postLabel, seriesParts } from "../../../lib/series";
+import SeriesIndex from "../../../components/series/SeriesIndex.astro";
+import SeriesNav from "../../../components/series/SeriesNav.astro";
 import { figures } from "../../../components/figures/registry";
 import type { Lang } from "../../../types/language";
 
@@ -42,6 +45,16 @@ for (const part of bodyParts) {
     throw new Error(`Unknown figure "${part.id}" in blog/${lang}/${slug}`);
   }
 }
+
+const t = useTranslations(lang);
+const allSeries = await getSeries(lang);
+const label = postLabel(post, allSeries, t("series.part"));
+const series = post.series && allSeries.get(post.series.id);
+// Published parts only, also when previewing a draft: unpublished parts are never announced
+const parts = post.series
+  ? seriesParts(await getBlogPosts(lang, { excludeDrafts: true }), post.series.id)
+  : [];
+const { previous, next } = post.series ? adjacentParts(parts, post.series.part) : {};
 
 function formatDate(date: string): string {
   const d = new Date(date);
@@ -86,8 +99,8 @@ function formatDate(date: string): string {
       </a>
 
       <div class="art-meta">
-        {post.tags?.[0] && (
-          <span class="art-tag">{post.tags[0]}</span>
+        {label && (
+          <span class:list={["art-tag", { "art-tag-series": series }]}>{label}</span>
         )}
         {post.publishDate && (
           <span class="art-date">{formatDate(post.publishDate)}</span>
@@ -135,6 +148,9 @@ function formatDate(date: string): string {
   <!-- BODY -->
   <div class="art-body">
     <div class="art-body-inner">
+      {series && parts.length > 1 && (
+        <SeriesIndex lang={lang} series={series} parts={parts} currentSlug={post.slug} />
+      )}
       <Prose>
         <Fragment>{bodyParts.map((part) => {
           if (part.type === "html") return <Fragment set:html={part.html} />;
@@ -147,6 +163,9 @@ function formatDate(date: string): string {
 
   <!-- FOOTER -->
   <footer class="art-footer">
+    {series && (previous || next) && (
+      <SeriesNav lang={lang} series={series} previous={previous} next={next} />
+    )}
     <div class="art-footer-inner">
       <a href={`/${lang}/blog`} class="art-footer-back">
         ← {lang === "es" ? "Volver al blog" : "Back to blog"}
@@ -292,6 +311,9 @@ function formatDate(date: string): string {
     .art-body,
     .art-footer { padding-left: 24px; padding-right: 24px; }
     .art-cover-inner { padding: 24px; }
+    /* A series label is long: it takes its own line, and the date starts the next one */
+    .art-tag-series { flex-basis: 100%; }
+    .art-meta > .art-tag-series + span::before { content: none; }
     .art-footer-inner { flex-direction: column; align-items: flex-start; }
   }
 </style>
