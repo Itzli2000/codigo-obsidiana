@@ -74,6 +74,8 @@ const t = useTranslations(lang);
   .group-count {
     letter-spacing: 0.06em;
     text-align: right;
+    /* Wider than its column: grows to the left, so it stays aligned with the other rows */
+    justify-self: end;
   }
 
   .group-sign {
