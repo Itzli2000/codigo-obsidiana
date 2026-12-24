@@ -66,19 +66,21 @@ This is a **bilingual Astro static site** (English/Spanish) with the following k
 
 Releases use the globally installed `release-cli` (pnpm global, `~/Library/pnpm/release-cli`; source in `factorai-libs/packages/release-cli`). The old `scripts/prepare-release.js` and its `yarn prepare-release:*` scripts were removed on purpose: do not reintroduce them.
 
-1. Feature branch → PR to `develop` (merge commit, not squash).
-2. Review `develop` on its Vercel deploy. `vercel.json` (`git.deploymentEnabled`) only deploys `main` and `develop`, so feature and release branches get no preview: verify PRs with a local `yarn build` / `yarn preview`.
-3. With `develop` checked out and up to date, run `release-cli` as a dry run first, then the same command with `-x --ci`. The release branch is created from the current HEAD; `--base-branch` is only the PR target, so it must be `main` (`develop` would open the release PR against develop).
+There is no `develop` branch: every change goes from its own branch to `main` in one PR.
+
+1. Create the branch from an up-to-date `main`.
+2. Review it locally with `yarn build` and `yarn preview --host` (`--host` also opens it to a phone on the same network). `vercel.json` (`git.deploymentEnabled`) only deploys `main`, so branches get no preview.
+3. If the change needs a new version (a post, a feature, a fix), finish the branch with everything committed and run `release-cli` (0.3.0 or later) from it: a dry run first, then the same command with `-x --ci`.
 
    ```bash
-   release-cli release --type <patch|minor|major> --issue-id OBSIDIANA-<NNN> --base-branch main
-   release-cli release --type <patch|minor|major> --issue-id OBSIDIANA-<NNN> --base-branch main -x --ci
+   release-cli release --type <patch|minor|major> --current-branch
+   release-cli release --type <patch|minor|major> --current-branch -x --ci
    ```
 
-   It creates `release/<type>-<issueId>`, bumps `package.json`, updates `CHANGELOG.md`, commits `chore(release): codigo-obsidiana@<version>`, pushes and opens the PR to `main`.
+   It bumps `package.json`, updates `CHANGELOG.md`, commits `chore(release): codigo-obsidiana@<version>`, pushes and opens the PR to `main`. Documentation or configuration alone needs no version: push and open the PR by hand.
 4. Any uncommitted or untracked file blocks the release: keep local-only files in `.git/info/exclude`.
-5. Merge the release PR to `main` (merge commit). Vercel deploys production (`www.codigo-obsidiana.dev`).
-6. `.github/workflows/release.yml` creates the tag and the GitHub release `vX.Y.Z` on that merge commit, with the notes from `CHANGELOG.md`. Do not create them by hand; if its run fails, fix it before the next merge to `main`. The logic is in `codigo-obsidiana/toolkit` (`release-on-main.yml`).
+5. Merge the PR to `main` (merge commit, not squash). Vercel deploys production (`www.codigo-obsidiana.dev`).
+6. When the version is new, `.github/workflows/release.yml` creates the tag and the GitHub release `vX.Y.Z` on that merge commit, with the notes from `CHANGELOG.md`. Do not create them by hand; if its run fails, fix it before the next merge to `main`. The logic is in `codigo-obsidiana/toolkit` (`release-on-main.yml`).
 
 Commits and PRs in this repo follow Conventional Commits and carry no AI attribution trailers.
 
