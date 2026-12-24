@@ -4,6 +4,7 @@ description: "Teníamos 175 assets de marca esparcidos en 4 repositorios. Un cam
 publishDate: "2026-05-29T12:00:00.000Z"
 updated: null
 tags: ["Frontend", "Infrastructure", "Design System", "Rebrand 2026"]
+series: { id: "rebrand-2026", part: 4 }
 author: "Ariel Molina"
 readingTime: 8
 image: "cdn-assets.webp"

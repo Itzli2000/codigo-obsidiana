@@ -17,6 +17,14 @@
     "title": "Blog",
     "subtitle": "Reflexiones, ideas y exploraciones sobre desarrollo frontend y más allá."
   },
+  "series": {
+    "label": "Serie",
+    "part": "parte",
+    "partTitle": "Parte",
+    "parts": "partes",
+    "latest": "Última",
+    "current": "estás aquí"
+  },
   "project": {
     "title": "Proyectos",
     "subtitle": "Una colección de mis proyectos y contribuciones.",

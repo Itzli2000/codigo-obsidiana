@@ -4,6 +4,8 @@ import MainLayout from "../../../layouts/MainLayout.astro";
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
 import { CDN, TYPE } from "../../../constants/cdn";
 import { getBlogPosts } from "../../../lib/content";
+import { getSeries, groupBySeries, postLabel } from "../../../lib/series";
+import SeriesGroup from "../../../components/series/SeriesGroup.astro";
 import type { Lang } from "../../../types/language";
 
 export function getStaticPaths() {
@@ -14,8 +16,10 @@ const lang = getLangFromUrl(Astro.url) as Lang;
 const t = useTranslations(lang);
 
 const posts = await getBlogPosts(lang, { excludeDrafts: true });
+const series = await getSeries(lang);
+const entries = groupBySeries(posts);
 const featured = posts[0];
-const rest = posts.slice(1);
+const featuredLabel = featured && postLabel(featured, series, t("series.part"));
 
 function formatDate(date: string): string {
   const d = new Date(date);
@@ -26,7 +30,7 @@ function formatDate(date: string): string {
   return `${y} · ${m} · ${day}`;
 }
 
-// Filter chips use the same label each row shows (its first tag), most frequent first.
+// Filter chips use the first tag of each post, most frequent first.
 // Tags are English code labels in both locales.
 const tagCounts = new Map<string, number>();
 for (const p of posts) {
@@ -82,10 +86,10 @@ const description =
               {featured.publishDate && (
                 <span>{formatDate(featured.publishDate)}</span>
               )}
-              {featured.tags?.[0] && (
+              {featuredLabel && (
                 <>
                   <span>·</span>
-                  <span class="featured-tag">{featured.tags[0]}</span>
+                  <span class="featured-tag">{featuredLabel}</span>
                 </>
               )}
               {featured.readingTime && (
@@ -174,29 +178,44 @@ const description =
       </p>
 
       <div class="post-table" id="post-table">
-        {posts.map((post) => (
-          <a
-            href={`/${lang}/blog/${post.slug}`}
-            class="post-table-row"
-            data-title={post.title.toLowerCase()}
-            data-excerpt={(post.description ?? "").toLowerCase()}
-            data-tag={post.tags?.[0] ?? ""}
-          >
-            <span class="ptrow-date">
-              {post.publishDate ? formatDate(post.publishDate) : "—"}
-            </span>
-            <span class="ptrow-tag">
-              {post.tags?.[0] ?? ""}
-            </span>
-            <div class="ptrow-main">
-              <div class="ptrow-title">{post.title}</div>
-            </div>
-            <p class="ptrow-desc">{post.description}</p>
-            <span class="ptrow-read">
-              {post.readingTime ? `${post.readingTime} min ↗` : "↗"}
-            </span>
-          </a>
-        ))}
+        {entries.map((entry) => {
+          if (entry.type === "series") {
+            return (
+              <SeriesGroup
+                lang={lang}
+                series={series.get(entry.id)!}
+                parts={entry.parts}
+                newest={entry.newest}
+                date={formatDate(entry.newest.publishDate)}
+              />
+            );
+          }
+          const { post } = entry;
+          const label = postLabel(post, series, t("series.part")) ?? "";
+          return (
+            <a
+              href={`/${lang}/blog/${post.slug}`}
+              class="post-table-row"
+              data-title={(post.series ? `${label} ${post.title}` : post.title).toLowerCase()}
+              data-excerpt={(post.description ?? "").toLowerCase()}
+              data-tag={post.tags?.[0] ?? ""}
+            >
+              <span class="ptrow-date">
+                {post.publishDate ? formatDate(post.publishDate) : "—"}
+              </span>
+              <span class="ptrow-tag">
+                {label}
+              </span>
+              <div class="ptrow-main">
+                <div class="ptrow-title">{post.title}</div>
+              </div>
+              <p class="ptrow-desc">{post.description}</p>
+              <span class="ptrow-read">
+                {post.readingTime ? `${post.readingTime} min ↗` : "↗"}
+              </span>
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -216,7 +235,7 @@ const description =
   const noResults = document.getElementById("blog-no-results");
 
   function filterRows() {
-    const rows = table!.querySelectorAll<HTMLElement>(".post-table-row");
+    const rows = table!.querySelectorAll<HTMLElement>(".post-table-row, .series-part");
     const query = searchQuery.toLowerCase();
     let visible = 0;
     rows.forEach((row) => {
@@ -226,6 +245,19 @@ const description =
       const show = matchesTag && matchesSearch;
       row.style.display = show ? "" : "none";
       if (show) visible++;
+    });
+    // A series stays while any of its parts matches, and opens so the match can be seen
+    const isFiltering = activeTag !== "all" || query !== "";
+    table!.querySelectorAll<HTMLDetailsElement>(".series-group").forEach((group) => {
+      const hasMatch = [...group.querySelectorAll<HTMLElement>(".series-part")].some((part) => part.style.display !== "none");
+      group.style.display = hasMatch ? "" : "none";
+      if (isFiltering && hasMatch && !group.open) {
+        group.open = true;
+        group.dataset.openedByFilter = "";
+      } else if (!isFiltering && "openedByFilter" in group.dataset) {
+        group.open = false;
+        delete group.dataset.openedByFilter;
+      }
     });
     if (noResults) noResults.hidden = visible > 0 || rows.length === 0;
   }
@@ -614,12 +646,19 @@ const description =
     }
 
     .post-table-row {
-      grid-template-columns: 1fr auto;
-      gap: 16px;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas:
+        "date tag read"
+        "title title title";
+      column-gap: 14px;
+      row-gap: 10px;
+      padding: 24px 0;
     }
 
-    .ptrow-date, .ptrow-tag, .ptrow-desc {
-      display: none;
-    }
+    .ptrow-date { grid-area: date; }
+    .ptrow-tag { grid-area: tag; }
+    .ptrow-read { grid-area: read; }
+    .ptrow-main { grid-area: title; }
+    .ptrow-desc { display: none; }
   }
 </style>

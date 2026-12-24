@@ -4,6 +4,7 @@ description: "Before writing a single line of code for our design system rebrand
 publishDate: "2026-05-22T06:00:00.000Z"
 updated: null
 tags: ["Architecture", "Design System", "Methodology", "Rebrand 2026"]
+series: { id: "rebrand-2026", part: 1 }
 author: "Ariel Molina"
 readingTime: 7
 image: "audit.webp"

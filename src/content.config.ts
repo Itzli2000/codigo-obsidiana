@@ -1,7 +1,7 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
-const idFromPath = ({ entry }: { entry: string }) => entry.replace(/\.md$/, "");
+const idFromPath = ({ entry }: { entry: string }) => entry.replace(/\.(md|json)$/, "");
 
 const blog = defineCollection({
   loader: glob({ pattern: "*/*.md", base: "./src/content/blog", generateId: idFromPath }),
@@ -15,6 +15,7 @@ const blog = defineCollection({
     readingTime: z.number().nullable().default(null),
     image: z.string(),
     draft: z.boolean().default(false),
+    series: z.object({ id: z.string(), part: z.number().int().positive() }).optional(),
   }),
 });
 
@@ -35,4 +36,12 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+const series = defineCollection({
+  loader: glob({ pattern: "*/*.json", base: "./src/content/series", generateId: idFromPath }),
+  schema: z.object({
+    name: z.string(),
+    description: z.string(),
+  }),
+});
+
+export const collections = { blog, projects, series };

@@ -4,6 +4,7 @@ description: "We had 175 brand assets scattered across 4 repositories. A brandin
 publishDate: "2026-05-29T12:00:00.000Z"
 updated: null
 tags: ["Frontend", "Infrastructure", "Design System", "Rebrand 2026"]
+series: { id: "rebrand-2026", part: 4 }
 author: "Ariel Molina"
 readingTime: 8
 image: "cdn-assets.webp"

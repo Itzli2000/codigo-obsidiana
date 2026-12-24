@@ -1,0 +1,153 @@
+---
+import SeriesParts from "./SeriesParts.astro";
+import type { Post } from "../../lib/content";
+import type { Series } from "../../lib/series";
+import { useTranslations } from "../../i18n/utils";
+import type { Lang } from "../../types/language";
+
+interface Props {
+  lang: Lang;
+  series: Series;
+  parts: Post[];
+  newest: Post;
+  /** Date of the newest part, already formatted like the other rows of the list. */
+  date: string;
+}
+
+const { lang, series, parts, newest, date } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<details class="series-group">
+  <summary>
+    <span class="group-date">{date}</span>
+    <span class="group-label">{t("series.label")}</span>
+    <span class="group-main">
+      <span class="group-name">{series.name}</span>
+      <span class="group-latest">
+        <span class="group-latest-num">{t("series.latest")} · {String(newest.series!.part).padStart(2, "0")}</span>
+        {newest.title}
+      </span>
+    </span>
+    <span class="group-desc">{series.description}</span>
+    <span class="group-count">{parts.length} {t("series.parts")} <span class="group-sign" aria-hidden="true"></span></span>
+  </summary>
+  <div class="group-parts">
+    <SeriesParts lang={lang} seriesName={series.name} parts={parts} />
+  </div>
+</details>
+
+<style>
+  .series-group {
+    border-bottom: 1px solid var(--color-base-300);
+  }
+
+  /* Same columns as .post-table-row in the blog list */
+  summary {
+    display: grid;
+    grid-template-columns: 130px 150px minmax(0, 1fr) minmax(0, 1fr) 72px;
+    gap: 28px;
+    align-items: baseline;
+    padding: 30px 0;
+    list-style: none;
+    cursor: pointer;
+    transition: background 0.15s, padding-left 0.15s, padding-right 0.15s;
+  }
+  summary::-webkit-details-marker { display: none; }
+
+  summary:hover {
+    background: var(--color-base-200);
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+
+  .group-date,
+  .group-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+  .group-date { letter-spacing: 0.08em; }
+  .group-count {
+    letter-spacing: 0.06em;
+    text-align: right;
+  }
+
+  .group-sign {
+    display: inline-block;
+    width: 1em;
+    text-align: center;
+    color: var(--color-accent-text);
+  }
+  .group-sign::before { content: "+"; }
+  .series-group[open] .group-sign::before { content: "–"; }
+
+  .group-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .group-name {
+    display: block;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 38px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--color-base-content);
+  }
+
+  .group-latest,
+  .group-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+  .group-latest {
+    display: block;
+    margin-top: 10px;
+  }
+  .group-latest-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--color-accent-text);
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+  .group-desc { max-width: 320px; }
+
+  /* Lines up with the title column: date + label columns and their gaps */
+  .group-parts { padding: 0 0 26px 336px; }
+
+  @media (max-width: 900px) {
+    summary {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas:
+        "date label count"
+        "main main main"
+        "desc desc desc";
+      column-gap: 14px;
+      row-gap: 10px;
+      padding: 26px 0;
+    }
+
+    .group-date { grid-area: date; }
+    .group-label { grid-area: label; }
+    .group-count { grid-area: count; }
+    .group-main { grid-area: main; }
+    .group-desc {
+      grid-area: desc;
+      max-width: none;
+    }
+
+    .group-parts { padding-left: 0; }
+  }
+</style>

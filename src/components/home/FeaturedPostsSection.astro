@@ -2,13 +2,16 @@
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import { CDN, TYPE } from "../../constants/cdn";
 import { getBlogPosts } from "../../lib/content";
+import { getSeries, newestPerSeries, postLabel } from "../../lib/series";
 import type { Lang } from "../../types/language";
 
 const lang = getLangFromUrl(Astro.url) as Lang;
 const t = useTranslations(lang);
 
 const allPosts = await getBlogPosts(lang, { excludeDrafts: true });
-const featuredPosts = allPosts.slice(0, 3);
+const series = await getSeries(lang);
+// One row per series, so a series in progress does not fill the section
+const featuredPosts = newestPerSeries(allPosts).slice(0, 3);
 
 function formatDate(date: string): string {
   const d = new Date(date);
@@ -53,8 +56,8 @@ function formatDate(date: string): string {
           <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
           <span class="row-date">{post.publishDate ? formatDate(post.publishDate) : '—'}</span>
           <div class="row-title-wrap">
-            {post.tags && post.tags[0] && (
-              <div class="row-tag">{post.tags[0]}</div>
+            {postLabel(post, series, t("series.part")) && (
+              <div class="row-tag">{postLabel(post, series, t("series.part"))}</div>
             )}
             <div class="row-title">{post.title}</div>
           </div>

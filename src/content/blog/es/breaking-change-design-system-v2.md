@@ -4,6 +4,7 @@ description: "El PRD documentaba 9 patrones de breaking changes. La realidad fue
 publishDate: "2026-05-29T06:00:00.000Z"
 updated: null
 tags: ["TypeScript", "Frontend", "Architecture", "Rebrand 2026"]
+series: { id: "rebrand-2026", part: 5 }
 author: "Ariel Molina"
 readingTime: 10
 image: "breaking-change.webp"
