@@ -1,0 +1,104 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import type { Lang } from "../../types/language";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const k = (key: string) => t(`figures.tonalliSources.${key}`);
+
+const pair = (id: string) => ({ title: k(`${id}.title`), sub: k(`${id}.sub`) });
+const heads = ["arrives", "rule", "uses"].map((id) => k(`heads.${id}`));
+/** Start and end of each record, as a percentage of the track. */
+const lanes = [
+  { ...pair("workout.hevy"), start: 14, end: 84 },
+  { ...pair("workout.health"), start: 6, end: 92 },
+];
+const morning = k("weight.morning");
+const night = k("weight.night");
+const rows = ["workout", "weight", "energy"].map((id) => ({
+  id,
+  title: k(`${id}.title`),
+  rule: pair(`${id}.rule`),
+  out: pair(`${id}.out`),
+}));
+const energyIn = pair("energy.in");
+---
+
+<style is:inline>
+.ftsr{--fig-blue:var(--color-primary-light-text);margin:2.5rem 0;font-size:16px;line-height:1.5}
+[data-theme="obsidiana-dark"] .ftsr{--fig-blue:var(--color-primary-dark-text)}
+figure.ftsr p,figure.ftsr ul,figure.ftsr li{margin:0;padding:0}
+figure.ftsr ul{list-style:none}
+figure.ftsr p{line-height:1.4}
+figure.ftsr li{padding:18px 0 20px;border-top:1px solid var(--color-base-300)}
+figure.ftsr .fig-title{margin-bottom:12px;font-size:16px;line-height:1.3;font-weight:600}
+.ftsr b{display:block;font-size:15px;line-height:1.3;font-weight:600}
+.ftsr p span{font-size:13px;line-height:1.4;color:var(--color-muted)}
+.ftsr .fig-grid{display:grid;grid-template-columns:1.25fr 148px 1fr;align-items:stretch}
+.ftsr .fig-grid>*{min-width:0}
+.ftsr .fig-heads{padding-bottom:8px;font-size:13px;color:var(--color-muted)}
+.ftsr .fig-heads span:nth-child(2){padding-left:16px}
+.ftsr .fig-box{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:14px 16px;background:var(--color-base-200);border:1px solid var(--color-base-300);border-radius:8px}
+.ftsr .fig-big b{font-size:20px;font-variant-numeric:tabular-nums}
+.ftsr .fig-rule{display:flex;flex-direction:column;justify-content:center;padding:0 8px}
+figure.ftsr .fig-rule p{padding:0 14px 0 8px}
+.ftsr .fig-rule b{font-size:14px;color:var(--color-accent-text)}
+.ftsr .fig-rule i{order:1;position:relative;height:11px;margin-top:6px;background:linear-gradient(var(--color-muted),var(--color-muted)) center/100% 1.5px no-repeat}
+.ftsr .fig-rule i::after{content:"";position:absolute;right:-1px;top:0;width:10px;height:11px;background:var(--color-muted);clip-path:polygon(0 0,100% 50%,0 100%)}
+.ftsr .fig-track{position:relative;height:10px;margin-top:6px;border-radius:5px;background:color-mix(in oklab,var(--color-muted) 16%,transparent)}
+.ftsr .fig-track i{position:absolute;inset-block:0;border-radius:5px;background:var(--fig-blue)}
+.ftsr .fig-day{position:relative;height:46px;font-size:13px;color:var(--color-muted)}
+.ftsr .fig-day::before{content:"";position:absolute;inset:11px 0 auto;height:1.5px;background:var(--color-muted)}
+.ftsr .fig-day i{position:absolute;top:4px;width:16px;height:16px;margin-left:-8px;border:2px solid var(--color-muted);border-radius:50%;background:var(--color-base-200)}
+.ftsr .fig-day .fig-on{border-color:var(--fig-blue);background:var(--fig-blue)}
+.ftsr .fig-day u{position:absolute;left:50%;top:3px;height:18px;border-left:1.5px dashed var(--color-muted)}
+.ftsr .fig-day span{position:absolute;top:27px;transform:translateX(-50%);white-space:nowrap;line-height:1.3;font-variant-numeric:tabular-nums}
+.ftsr .fig-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ftsr figcaption{padding-top:14px;border-top:1px solid var(--color-base-300);font-size:14px;color:var(--color-muted)}
+@media (max-width:640px){
+.ftsr .fig-heads{display:none}
+.ftsr .fig-grid{grid-template-columns:1fr}
+.ftsr .fig-rule{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;min-height:64px;padding:0 0 0 16px}
+figure.ftsr .fig-rule p{padding:0}
+.ftsr .fig-rule i{order:0;flex:none;align-self:stretch;width:11px;height:auto;margin:5px 0;background:linear-gradient(var(--color-muted),var(--color-muted)) center/1.5px 100% no-repeat}
+.ftsr .fig-rule i::after{right:auto;left:0;top:auto;bottom:-1px;width:11px;height:10px;clip-path:polygon(0 0,100% 0,50% 100%)}
+}
+</style>
+
+<figure class="ftsr">
+  <div class="fig-grid fig-heads" aria-hidden="true">{heads.map((head) => <span>{head}</span>)}</div>
+  <ul>
+    {rows.map(({ id, title, rule, out }) => (
+      <li>
+        <p class="fig-title">{title}</p>
+        <div class="fig-grid">
+          <div class="fig-box">
+            {id === "workout" && lanes.map(({ title, sub, start, end }) => (
+              <div>
+                <p><b>{title}</b> <span>{sub}</span></p>
+                <div class="fig-track" aria-hidden="true"><i style={`left:${start}%;right:${100 - end}%`}></i></div>
+              </div>
+            ))}
+            {id === "weight" && (
+              <Fragment>
+                <p class="fig-sr">{k("weight.in")}: {morning}, {night}</p>
+                <div class="fig-day" aria-hidden="true">
+                  <i class="fig-on" style="left:28%"></i><i style="left:92%"></i><u></u>
+                  <span style="left:28%">{morning}</span><span style="left:50%">{k("weight.noon")}</span><span style="left:92%">{night}</span>
+                </div>
+              </Fragment>
+            )}
+            {id === "energy" && <p class="fig-big"><b>{energyIn.title}</b> <span>{energyIn.sub}</span></p>}
+          </div>
+          <div class="fig-rule"><i aria-hidden="true"></i><p><b>{rule.title}</b> <span>{rule.sub}</span></p></div>
+          <div class="fig-box"><p class:list={{ "fig-big": id === "energy" }}><b>{out.title}</b> <span>{out.sub}</span></p></div>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <figcaption>{k("caption")}</figcaption>
+</figure>

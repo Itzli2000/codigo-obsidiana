@@ -246,6 +246,63 @@
         "title": "Web app",
         "sub": "React, on Vercel"
       }
+    },
+    "tonalliSources": {
+      "caption": "Three rules that came from going through the data. The bars show when each record starts and ends; the times and numbers are made up.",
+      "heads": {
+        "arrives": "What arrives",
+        "rule": "The rule",
+        "uses": "What the app uses"
+      },
+      "workout": {
+        "title": "A strength workout",
+        "hevy": {
+          "title": "Hevy",
+          "sub": "exercises, sets, weight lifted"
+        },
+        "health": {
+          "title": "Health",
+          "sub": "calories, heart rate"
+        },
+        "rule": {
+          "title": "They overlap",
+          "sub": "so they are the same"
+        },
+        "out": {
+          "title": "A single workout",
+          "sub": "with the data from both"
+        }
+      },
+      "weight": {
+        "title": "The weight of the day",
+        "in": "two weigh-ins",
+        "morning": "6:40",
+        "noon": "noon",
+        "night": "22:10",
+        "rule": {
+          "title": "The first one",
+          "sub": "before noon"
+        },
+        "out": {
+          "title": "The morning one",
+          "sub": "not the average of the two"
+        }
+      },
+      "energy": {
+        "title": "Energy",
+        "in": {
+          "title": "2,092 kJ",
+          "sub": "kilojoules"
+        },
+        "rule": {
+          "title": "Converted",
+          "sub": "divided by 4.184"
+        },
+        "out": {
+          "title": "500 kcal",
+          "sub": "kilocalories"
+        }
+      }
     }
   }
 }

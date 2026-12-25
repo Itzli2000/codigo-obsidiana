@@ -246,6 +246,63 @@
         "title": "Web",
         "sub": "React, en Vercel"
       }
+    },
+    "tonalliSources": {
+      "caption": "Tres reglas que salieron de revisar los datos. Las barras marcan el horario de cada registro; las horas y los números son inventados.",
+      "heads": {
+        "arrives": "Lo que llega",
+        "rule": "La regla",
+        "uses": "Lo que usa la app"
+      },
+      "workout": {
+        "title": "Un entreno de fuerza",
+        "hevy": {
+          "title": "Hevy",
+          "sub": "ejercicios, series, kilos"
+        },
+        "health": {
+          "title": "Health",
+          "sub": "calorías, frecuencia cardiaca"
+        },
+        "rule": {
+          "title": "Se enciman",
+          "sub": "así que son el mismo"
+        },
+        "out": {
+          "title": "Un solo entreno",
+          "sub": "con los datos de los dos"
+        }
+      },
+      "weight": {
+        "title": "El peso del día",
+        "in": "dos pesajes",
+        "morning": "6:40",
+        "noon": "mediodía",
+        "night": "22:10",
+        "rule": {
+          "title": "El primero",
+          "sub": "antes del mediodía"
+        },
+        "out": {
+          "title": "El de la mañana",
+          "sub": "no el promedio de los dos"
+        }
+      },
+      "energy": {
+        "title": "La energía",
+        "in": {
+          "title": "2,092 kJ",
+          "sub": "kilojoules"
+        },
+        "rule": {
+          "title": "Se convierte",
+          "sub": "se divide entre 4.184"
+        },
+        "out": {
+          "title": "500 kcal",
+          "sub": "kilocalorías"
+        }
+      }
     }
   }
 }
