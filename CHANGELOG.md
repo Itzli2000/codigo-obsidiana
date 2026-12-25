@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.7.0] - 2026-12-25
+
+### Features
+
+- **home**: announce the Tonalli series in the now section (2e31bb6)
+- **blog**: add the first post of the Tonalli series (ce5e13b)
+- **figures**: add the Tonalli tour and system map (946a0c4)
+
+
 ## [3.6.2] - 2026-12-25
 
 ### Bug Fixes

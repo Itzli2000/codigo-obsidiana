@@ -177,6 +177,75 @@
         "site": "Static site",
         "siteSub": "codigo-obsidiana.dev"
       }
+    },
+    "tonalliTour": {
+      "caption": "Three Tonalli screens on a phone. The app is in Spanish, and all the data is made up.",
+      "region": "Three Tonalli screens. Swipe to see them.",
+      "open": "View larger",
+      "activity": {
+        "name": "Activity",
+        "desc": "Energy, steps and sleep for the period you pick.",
+        "alt": "The Activity screen on a phone: two cards with daily energy and steps for the last 90 days."
+      },
+      "workouts": {
+        "name": "Workouts",
+        "desc": "The detail Health doesn't show: each exercise, its sets and its best one.",
+        "alt": "The Workouts screen on a phone: a leg session open, with its exercises, sets and weights."
+      },
+      "exercise": {
+        "name": "One exercise",
+        "desc": "How the squat progresses, month by month.",
+        "alt": "The Squat screen on a phone: records and a progress chart of one year."
+      }
+    },
+    "tonalliSystemMap": {
+      "caption": "How the pieces of Tonalli connect. Each arrow starts at whoever goes first: the phone sends, but Hevy has to be asked.",
+      "desc": "Map of Tonalli. The phone sends the Apple Health data to the API. The API asks Hevy every hour what changed. The scale's file is uploaded by hand, about once a month. The API stores and reads in Postgres, and the web app asks the API for what it draws.",
+      "health": {
+        "title": "Apple Health",
+        "sub": "steps, sleep, energy, weight"
+      },
+      "hevy": {
+        "title": "Hevy",
+        "sub": "exercises, sets, weight lifted"
+      },
+      "scale": {
+        "title": "Scale",
+        "sub": "muscle mass and more"
+      },
+      "healthEdge": {
+        "title": "Sends",
+        "sub": "the phone, on its own"
+      },
+      "hevyEdge": {
+        "title": "Asks",
+        "sub": "the API, every hour"
+      },
+      "scaleEdge": {
+        "title": "By hand",
+        "sub": "one file, every month"
+      },
+      "api": {
+        "title": "API",
+        "sub": "NestJS, on Railway",
+        "does": "Cleans the data, applies the rules and does the math."
+      },
+      "dbEdge": {
+        "title": "Stores and reads",
+        "sub": ""
+      },
+      "webEdge": {
+        "title": "Asks for",
+        "sub": "a period"
+      },
+      "db": {
+        "title": "Database",
+        "sub": "Postgres, on Railway"
+      },
+      "web": {
+        "title": "Web app",
+        "sub": "React, on Vercel"
+      }
     }
   }
 }
