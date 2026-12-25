@@ -5,6 +5,7 @@
 ### Bug Fixes
 
 - **home**: leave only the Tonalli series in the now section (0b27ec3)
+- **blog**: show numbers and bullets in post lists (673dbe3)
 
 ### Features
 
