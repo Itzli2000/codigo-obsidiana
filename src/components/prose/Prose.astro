@@ -85,8 +85,12 @@
     padding-left: 24px;
     margin: 0 0 1.5em;
   }
+  /* Tailwind's reset removes the markers. Low specificity, so figures and the series index keep their own list-style. */
+  :where(.editorial-prose) ul { list-style: disc; }
+  :where(.editorial-prose) ol { list-style: decimal; }
+  .editorial-prose li:has(> input[type="checkbox"]) { list-style: none; }
   .editorial-prose li { margin-bottom: 0.45em; }
-  .editorial-prose li::marker { color: var(--color-accent); }
+  .editorial-prose li::marker { color: var(--color-accent-text); }
 
   .editorial-prose hr {
     border: none;

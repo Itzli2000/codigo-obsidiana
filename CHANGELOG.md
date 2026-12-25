@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.8.0] - 2026-12-25
+
+### Bug Fixes
+
+- **home**: leave only the Tonalli series in the now section (0b27ec3)
+- **blog**: show numbers and bullets in post lists (673dbe3)
+
+### Features
+
+- **blog**: add the second post of the Tonalli series (1e686b8)
+- **figures**: add the Tonalli source rules (6c1c371)
+
+
 ## [3.7.0] - 2026-12-25
 
 ### Features
