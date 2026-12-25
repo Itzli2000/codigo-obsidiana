@@ -7,7 +7,7 @@ tags: ["Frontend", "Accessibility", "Design System", "Architecture", "Rebrand 20
 series: { id: "rebrand-2026", part: 2 }
 author: "Ariel Molina"
 readingTime: 8
-image: "audit.webp"
+image: "../../../assets/blog/audit.webp"
 draft: false
 ---
 La accesibilidad es uno de esos temas que los equipos de frontend aplazan con buenas intenciones. "Lo revisamos antes del lanzamiento", "lo dejamos para cuando tengamos más cobertura de componentes", "ahora mismo no es prioritario". Lo escuché muchas veces. Lo dije yo mismo.

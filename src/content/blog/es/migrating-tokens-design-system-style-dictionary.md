@@ -7,7 +7,7 @@ tags: ["TypeScript", "Design System", "Architecture", "Rebrand 2026"]
 series: { id: "rebrand-2026", part: 3 }
 author: "Ariel Molina"
 readingTime: 8
-image: "tokens-migration.webp"
+image: "../../../assets/blog/tokens-migration.webp"
 draft: false
 ---
 El brief del equipo de diseño era directo: cambiar los colores. Azul primario por negro, morado secundario por amarillo, Montserrat por DM Sans e Inter. Parecía una tarea de un día — editar unos JSON, reconstruir los outputs.

@@ -1,4 +1,6 @@
+import type { ImageMetadata } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
+import { optimizeBodyImage } from "./images";
 import { assertValidSeries } from "./series";
 import { Marked, type TokenizerAndRendererExtension, type Tokens } from "marked";
 
@@ -25,12 +27,19 @@ const figureMarker: TokenizerAndRendererExtension = {
   },
 };
 
+type ImageToken = Tokens.Image & { optimized?: Record<string, string> | null };
+
 const markdown = new Marked({
+  async: true,
   extensions: [figureMarker],
+  async walkTokens(token) {
+    if (token.type === "image") (token as ImageToken).optimized = await optimizeBodyImage(token.href);
+  },
   renderer: {
-    image({ href, title, text }: Tokens.Image): string {
-      const titleAttr = title ? ` title="${escapeAttr(title)}"` : "";
-      return `<img src="${escapeAttr(href)}" alt="${escapeAttr(text)}"${titleAttr} loading="lazy" decoding="async">`;
+    image({ href, title, text, optimized }: ImageToken): string {
+      const attrs = { ...(optimized ?? { src: href }), alt: text, ...(title && { title }) };
+      const html = Object.entries(attrs).map(([name, value]) => `${name}="${escapeAttr(value)}"`);
+      return `<img ${html.join(" ")} loading="lazy" decoding="async">`;
     },
   },
 });
@@ -62,7 +71,7 @@ export interface Post {
   tags: string[];
   author: string;
   readingTime: number | null;
-  image: string;
+  image: ImageMetadata;
   draft: boolean;
   /** Series the post belongs to and its place in the reading order, which may differ from the date order. */
   series?: { id: string; part: number };
@@ -81,8 +90,7 @@ export interface Project {
   role: string;
   company: string;
   status: string;
-  image: string;
-  imageProjectPrefix: string;
+  image: ImageMetadata;
   showInAbout: boolean;
 }
 

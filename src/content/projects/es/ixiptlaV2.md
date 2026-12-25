@@ -7,8 +7,7 @@ tags: ["Frontend", "3D", "Museums", "Cultural Heritage", "Design Systems", "Perf
 role: "Desarrollador Frontend y Diseñador UX"
 company: "Proyecto Personal"
 status: "published"
-image: "0.webp"
-imageProjectPrefix: "ixiptla/V2/"
+image: "../../../assets/projects/ixiptla/V2/0.webp"
 showInAbout: true
 ---
 
@@ -466,13 +465,13 @@ Esta evolución muestra cómo el desarrollo iterativo, retroalimentación de usu
 
 ## Visuales
 
-![ixiptla v2 screenshot 1](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/V2/1.webp)
-![ixiptla v2 screenshot 2](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/V2/2.webp)
-![ixiptla v2 screenshot 3](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/V2/3.webp)
-![ixiptla v2 screenshot 4](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/V2/4.webp)
-![ixiptla v2 screenshot 5](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/V2/5.webp)
-![ixiptla v2 screenshot 6](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/V2/6.webp)
-![ixiptla v2 screenshot 7](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/V2/8.webp)
+![ixiptla v2 screenshot 1](../../../assets/projects/ixiptla/V2/1.webp)
+![ixiptla v2 screenshot 2](../../../assets/projects/ixiptla/V2/2.webp)
+![ixiptla v2 screenshot 3](../../../assets/projects/ixiptla/V2/3.webp)
+![ixiptla v2 screenshot 4](../../../assets/projects/ixiptla/V2/4.webp)
+![ixiptla v2 screenshot 5](../../../assets/projects/ixiptla/V2/5.webp)
+![ixiptla v2 screenshot 6](../../../assets/projects/ixiptla/V2/6.webp)
+![ixiptla v2 screenshot 7](../../../assets/projects/ixiptla/V2/8.webp)
 
 
 ## Enlaces

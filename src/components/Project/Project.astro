@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import type { Lang } from "../../types/language";
-import { CDN, TYPE } from "../../constants/cdn";
 import { NETWORK } from "../../constants/network";
 import { getProjects } from "../../lib/content";
 
@@ -11,10 +10,6 @@ const lang = getLangFromUrl(Astro.url) as Lang;
 const t = useTranslations(lang);
 
 const projects = await getProjects(lang);
-
-function projectImageUrl(project: { image: string; imageProjectPrefix: string }): string {
-  return `${CDN.IMAGES}${TYPE.PROJECT}${project.imageProjectPrefix}${project.image}`;
-}
 
 function formatYear(date: string): string {
   return new Date(date).getFullYear().toString();
@@ -92,7 +87,7 @@ const allTags = [...tagCounts.entries()]
               {project.image && (
                 <div class="proj-card-media">
                   <Image
-                    src={projectImageUrl(project)}
+                    src={project.image}
                     alt=""
                     width={1200}
                     height={750}

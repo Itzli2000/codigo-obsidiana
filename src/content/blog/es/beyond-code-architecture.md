@@ -6,7 +6,7 @@ updated: null
 tags: ["Frontend", "Architecture", "Developer Experience", "React", "Microfrontends"]
 author: "Ariel Molina"
 readingTime: 4
-image: "post1-fmEqxZARZ53f2NWM9qhVhl5K45fchz.webp"
+image: "../../../assets/blog/post1.webp"
 draft: false
 ---
 

@@ -7,7 +7,7 @@ tags: ["TypeScript", "Design System", "Architecture", "Rebrand 2026"]
 series: { id: "rebrand-2026", part: 3 }
 author: "Ariel Molina"
 readingTime: 8
-image: "tokens-migration.webp"
+image: "../../../assets/blog/tokens-migration.webp"
 draft: false
 ---
 The design team's brief was direct: change the colors. Primary blue to black, secondary purple to yellow, Montserrat to DM Sans and Inter. It looked like a one-day task — edit a few JSON files, rebuild the outputs.

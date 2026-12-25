@@ -7,7 +7,7 @@ tags: ["Frontend", "Infrastructure", "Design System", "Rebrand 2026"]
 series: { id: "rebrand-2026", part: 4 }
 author: "Ariel Molina"
 readingTime: 8
-image: "cdn-assets.webp"
+image: "../../../assets/blog/cdn-assets.webp"
 draft: false
 ---
 Before this work, changing the platform's logo meant opening four repositories, creating four pull requests, and coordinating four deploys. Sometimes the new logo appeared in production in one repo before the others had merged. For hours, the same platform showed the old logo on the login screen and the new one on the dashboard.

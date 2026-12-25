@@ -5,7 +5,7 @@ const idFromPath = ({ entry }: { entry: string }) => entry.replace(/\.(md|json)$
 
 const blog = defineCollection({
   loader: glob({ pattern: "*/*.md", base: "./src/content/blog", generateId: idFromPath }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     publishDate: z.string(),
@@ -13,7 +13,7 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     author: z.string(),
     readingTime: z.number().nullable().default(null),
-    image: z.string(),
+    image: image(),
     draft: z.boolean().default(false),
     series: z.object({ id: z.string(), part: z.number().int().positive() }).optional(),
   }),
@@ -21,7 +21,7 @@ const blog = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern: "*/*.md", base: "./src/content/projects", generateId: idFromPath }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     publishDate: z.string(),
@@ -30,8 +30,7 @@ const projects = defineCollection({
     role: z.string().default(""),
     company: z.string().default(""),
     status: z.string().default(""),
-    image: z.string(),
-    imageProjectPrefix: z.string().default(""),
+    image: image(),
     showInAbout: z.boolean().default(true),
   }),
 });

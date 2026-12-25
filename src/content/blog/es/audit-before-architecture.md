@@ -7,7 +7,7 @@ tags: ["Architecture", "Design System", "Methodology", "Rebrand 2026"]
 series: { id: "rebrand-2026", part: 1 }
 author: "Ariel Molina"
 readingTime: 7
-image: "audit.webp"
+image: "../../../assets/blog/audit.webp"
 draft: false
 ---
 ## El instinto equivocado

@@ -7,8 +7,7 @@ tags: ["Frontend", "3D", "Interactive", "Parking", "Management", "Platform"]
 role: "Desarrollador Frontend"
 company: "Yo Estacionándome"
 status: "Completed"
-image: "estacionandome-98gZA2jEpuatGhCPrbAeKmplR72D01.webp"
-imageProjectPrefix: ""
+image: "../../../assets/projects/estacionandome.webp"
 showInAbout: true
 ---
 

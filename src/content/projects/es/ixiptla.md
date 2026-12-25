@@ -7,8 +7,7 @@ tags: ["Frontend", "3D", "Interactive", "Archaeology", "Replicas", "Platform"]
 role: "Desarrollador Frontend"
 company: "Proyecto Personal"
 status: "published"
-image: "desktop1-hjnMTQ08KDWzTFqlEYd5gJgXrrwMYR.webp"
-imageProjectPrefix: "ixiptla/"
+image: "../../../assets/projects/ixiptla/desktop1.webp"
 showInAbout: false
 ---
 
@@ -130,17 +129,17 @@ Para asegurar un rendimiento óptimo manteniendo la calidad visual:
 
 ## Visuales
 
-![ixiptla desktop 1](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/desktop1-hjnMTQ08KDWzTFqlEYd5gJgXrrwMYR.webp)
-![ixiptla desktop 2](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/desktop2-1bvwUSw93OmoJCPx9RlQ27q2Sm5cxE.webp)
-![ixiptla desktop 3](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/desktop3-NIt1MImgf25QYXPXYDcLclv4FLvjuX.webp)
-![ixiptla desktop 4](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/desktop4-Ivg90tEQgkLryTuBi5oF9e1Bd35p5r.webp)
-![ixiptla desktop 5](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/desktop5-hco3ttsBCQss6I3IP4ROrSj8PZMhos.webp)
-![ixiptla desktop 6](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/desktop6-L3OC6fFv4T8todZUIB2topeJKixD5Q.webp)
-![ixiptla mobile 1](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/mobile1-up7KVDKaK0nI4Ueg5f1bFyuCiZm8bO.webp)
-![ixiptla mobile 2](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/mobile2-ffGoC05t5LlepJlGrj6h4pjqgVkG0J.webp)
-![ixiptla mobile 3](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/mobile3-BlTQnhBQAkH3Qwsq2a4q8jJzI9iolf.webp)
-![ixiptla mobile 4](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/mobile4-vytPmaOog7ut7K5zjr1YhI6hb4kZUX.webp)
-![ixiptla mobile 5](https://vpvt9bhoj9p6mo3d.public.blob.vercel-storage.com/project/ixiptla/mobile5-wxiPHEBhefVNCNCmooYiqThswAAk6n.webp)
+![ixiptla desktop 1](../../../assets/projects/ixiptla/desktop1.webp)
+![ixiptla desktop 2](../../../assets/projects/ixiptla/desktop2.webp)
+![ixiptla desktop 3](../../../assets/projects/ixiptla/desktop3.webp)
+![ixiptla desktop 4](../../../assets/projects/ixiptla/desktop4.webp)
+![ixiptla desktop 5](../../../assets/projects/ixiptla/desktop5.webp)
+![ixiptla desktop 6](../../../assets/projects/ixiptla/desktop6.webp)
+![ixiptla mobile 1](../../../assets/projects/ixiptla/mobile1.webp)
+![ixiptla mobile 2](../../../assets/projects/ixiptla/mobile2.webp)
+![ixiptla mobile 3](../../../assets/projects/ixiptla/mobile3.webp)
+![ixiptla mobile 4](../../../assets/projects/ixiptla/mobile4.webp)
+![ixiptla mobile 5](../../../assets/projects/ixiptla/mobile5.webp)
 
 ## Enlaces
 - [Live Demo](https://ixiptla.com/)

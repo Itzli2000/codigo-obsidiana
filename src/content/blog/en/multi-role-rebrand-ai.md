@@ -7,7 +7,7 @@ tags: ["AI", "Architecture", "Methodology", "Rebrand 2026"]
 series: { id: "rebrand-2026", part: 7 }
 author: "Ariel Molina"
 readingTime: 10
-image: "multi-rol-ai.webp"
+image: "../../../assets/blog/multi-rol-ai.webp"
 draft: false
 ---
 "Intensive AI assistance" is a phrase that can mean anything. It can mean someone used ChatGPT to autocomplete comments in the code. It can mean a team of ten people delegated documentation to the assistant. In this case it means something more specific: one person, four weeks, three simultaneous roles, and an AI system as a constant interlocutor for analysis, writing, architecture, and code.

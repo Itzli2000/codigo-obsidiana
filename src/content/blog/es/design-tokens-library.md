@@ -6,7 +6,7 @@ updated: null
 tags: ["TypeScript", "Style Dictionary", "OKLCH", "Nx", "Jest", "CSS Custom Properties", "Design System", "Monorepo"]
 author: "Ariel Molina"
 readingTime: 8
-image: "design-tokens-76UWZfPc7wiyUGnz8FOlaPbrq2xl8E.webp"
+image: "../../../assets/blog/design-tokens.webp"
 draft: false
 ---
 

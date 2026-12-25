@@ -7,7 +7,7 @@ tags: ["Frontend", "Accessibility", "Design System", "Architecture", "Rebrand 20
 series: { id: "rebrand-2026", part: 2 }
 author: "Ariel Molina"
 readingTime: 8
-image: "audit.webp"
+image: "../../../assets/blog/audit.webp"
 draft: false
 ---
 Accessibility is one of those topics frontend teams defer with good intentions. "We'll review it before launch," "we'll leave it for when we have more component coverage," "it's not a priority right now." I've heard it many times. I've said it myself.

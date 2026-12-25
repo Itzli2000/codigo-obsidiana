@@ -3,8 +3,8 @@ import { Image } from "astro:assets";
 import Prose from "../../../components/prose/Prose.astro";
 import MainLayout from "../../../layouts/MainLayout.astro";
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
-import { CDN, TYPE } from "../../../constants/cdn";
 import { getBlogPosts, getBlogPost, renderMarkdown, splitFigures } from "../../../lib/content";
+import { socialImage } from "../../../lib/images";
 import { adjacentParts, getSeries, postLabel, seriesParts } from "../../../lib/series";
 import SeriesIndex from "../../../components/series/SeriesIndex.astro";
 import SeriesNav from "../../../components/series/SeriesNav.astro";
@@ -39,6 +39,7 @@ if (!post) {
   return Astro.redirect("/404");
 }
 
+const coverUrl = await socialImage(post.image);
 const bodyParts = splitFigures(await renderMarkdown(post.body));
 for (const part of bodyParts) {
   if (part.type === "figure" && !figures[part.id]) {
@@ -72,7 +73,7 @@ function formatDate(date: string): string {
   title={post.title}
   description={post.description}
   tags={post.tags}
-  image={`${CDN.IMAGES}${TYPE.BLOG}${post.image}`}
+  image={coverUrl}
   type="article"
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
@@ -82,7 +83,7 @@ function formatDate(date: string): string {
     "description": post.description,
     "author": { "@type": "Person", "name": post.author },
     "datePublished": post.publishDate,
-    "image": `${CDN.IMAGES}${TYPE.BLOG}${post.image}`,
+    "image": new URL(coverUrl, Astro.site).href,
     "inLanguage": lang,
     "publisher": {
       "@type": "Organization",
@@ -131,7 +132,7 @@ function formatDate(date: string): string {
     <div class="art-cover">
       <div class="art-cover-inner">
         <Image
-          src={`${CDN.IMAGES}${TYPE.BLOG}${post.image}`}
+          src={post.image}
           alt={post.title}
           width={1200}
           height={630}
