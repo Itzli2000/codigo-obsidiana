@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.6.1] - 2026-12-25
+
+### Code Refactoring
+
+- **content**: move images from Vercel Blob into the repo (6bbd453)
+
+
 ## [3.6.0] - 2026-12-24
 
 ### Bug Fixes
