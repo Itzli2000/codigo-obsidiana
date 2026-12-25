@@ -9,6 +9,7 @@
     font-family: var(--font-body);
     font-size: 17px;
     line-height: 1.78;
+    overflow-wrap: break-word; /* long paths in inline code, on narrow phones */
     color: var(--color-base-content);
   }
 
@@ -100,11 +101,25 @@
     margin: 2em auto;
   }
 
+  /* Edge shadows show that the table goes on; the base-100 covers move with the content and hide them at each end */
+  .editorial-prose .table-scroll {
+    --edge-shadow: color-mix(in oklab, var(--color-base-content) 22%, transparent);
+    overflow-x: auto;
+    margin: 2em 0;
+    background:
+      linear-gradient(to right, var(--color-base-100) 40%, transparent) left / 40px 100% no-repeat local,
+      linear-gradient(to left, var(--color-base-100) 40%, transparent) right / 40px 100% no-repeat local,
+      linear-gradient(to right, var(--edge-shadow), transparent) left / 16px 100% no-repeat scroll,
+      linear-gradient(to left, var(--edge-shadow), transparent) right / 16px 100% no-repeat scroll;
+  }
+  .editorial-prose .table-scroll:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
   .editorial-prose table {
     width: 100%;
     border-collapse: collapse;
     font-size: 15px;
-    margin: 2em 0;
   }
   .editorial-prose th {
     font-family: var(--font-mono);
