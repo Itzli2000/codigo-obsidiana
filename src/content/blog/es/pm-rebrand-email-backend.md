@@ -7,7 +7,7 @@ tags: ["PM", "Cross-team", "Design System", "Rebrand 2026"]
 series: { id: "rebrand-2026", part: 6 }
 author: "Ariel Molina"
 readingTime: 8
-image: "pm-no-manual.webp"
+image: "../../../assets/blog/pm-no-manual.webp"
 draft: false
 ---
 El frontend había quedado listo. Los tokens migrados, el tema actualizado, los componentes rebrandeados, el CDN en producción. Semanas de trabajo técnico que podría resumirse con un screenshot: la plataforma ya se veía como la nueva marca.

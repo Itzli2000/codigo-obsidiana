@@ -1,6 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import { CDN, TYPE } from "../../constants/cdn";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import { getProjects } from "../../lib/content";
 import type { Lang } from "../../types/language";
@@ -12,10 +11,6 @@ const allProjects = await getProjects(lang, { showInAboutOnly: true });
 const featuredProjects = allProjects.slice(0, 4);
 
 const isOddCount = featuredProjects.length % 2 === 1;
-
-function projectImageUrl(project: { image: string; imageProjectPrefix: string }): string {
-  return `${CDN.IMAGES}${TYPE.PROJECT}${project.imageProjectPrefix}${project.image}`;
-}
 
 function formatYear(date: string): string {
   return new Date(date).getFullYear().toString();
@@ -47,7 +42,7 @@ function formatYear(date: string): string {
             {project.image && (
               <div class="project-media">
                 <Image
-                  src={projectImageUrl(project)}
+                  src={project.image}
                   alt=""
                   width={1200}
                   height={750}

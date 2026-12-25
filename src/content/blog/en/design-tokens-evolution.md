@@ -6,7 +6,7 @@ updated: null
 tags: ["TypeScript", "Style Dictionary", "OKLCH", "Nx", "Jest", "Multi-Brand Architecture", "Design System", "Monorepo"]
 author: "Ariel Molina"
 readingTime: 12
-image: "Design-Tokens-Evolution-WfSJa98fhTFcUJ4vzPfNCoyWh2eVOp.webp"
+image: "../../../assets/blog/Design-Tokens-Evolution.webp"
 draft: false
 ---
 

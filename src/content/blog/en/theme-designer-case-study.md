@@ -6,7 +6,7 @@ updated: null
 tags: ["React", "MUI", "Design Systems", "Frontend Architecture", "Theme Management", "Case Study"]
 author: "Ariel Molina"
 readingTime: 8
-image: "Theme-Designer-UI-Showcase.webp"
+image: "../../../assets/blog/Theme-Designer-UI-Showcase.webp"
 draft: false
 ---
 

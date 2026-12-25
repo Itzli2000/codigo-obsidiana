@@ -2,9 +2,9 @@
 import { Image } from "astro:assets";
 import MainLayout from "../../../layouts/MainLayout.astro";
 import Prose from "../../../components/prose/Prose.astro";
-import { CDN, TYPE } from "../../../constants/cdn";
 import { getLangFromUrl } from "../../../i18n/utils";
 import { getProjects, getProject, renderMarkdown } from "../../../lib/content";
+import { socialImage } from "../../../lib/images";
 import type { Lang } from "../../../types/language";
 
 export async function getStaticPaths() {
@@ -33,6 +33,7 @@ if (!project) {
   return Astro.redirect("/404");
 }
 
+const coverUrl = await socialImage(project.image);
 const htmlBody = await renderMarkdown(project.body);
 
 function formatYear(date: string): string {
@@ -53,7 +54,7 @@ const displayStatus = project.status
   title={project.title}
   description={project.description}
   tags={project.tags}
-  image={`${CDN.IMAGES}${TYPE.PROJECT}${project.imageProjectPrefix}${project.image}`}
+  image={coverUrl}
 >
   <!-- PROJECT HEADER -->
   <header class="pd-header">
@@ -100,7 +101,7 @@ const displayStatus = project.status
     <div class="pd-cover">
       <div class="pd-cover-inner">
         <Image
-          src={`${CDN.IMAGES}${TYPE.PROJECT}${project.imageProjectPrefix}${project.image}`}
+          src={project.image}
           alt={project.title}
           width={1200}
           height={630}

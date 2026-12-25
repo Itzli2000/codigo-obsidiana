@@ -7,8 +7,7 @@ tags: ["Frontend", "QR", "Generator", "Batch", "Customization", "Platform"]
 role: "Desarrollador Frontend"
 company: "Proyecto Personal"
 status: "Completado"
-image: "qr-generator-DBITMU6zrdS6qpLhSVN4ptqbVLnFbe.webp"
-imageProjectPrefix: ""
+image: "../../../assets/projects/qr-generator.webp"
 showInAbout: true
 ---
 

@@ -2,7 +2,6 @@
 import { Image } from "astro:assets";
 import MainLayout from "../../../layouts/MainLayout.astro";
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
-import { CDN, TYPE } from "../../../constants/cdn";
 import { getBlogPosts } from "../../../lib/content";
 import { getSeries, groupBySeries, postLabel } from "../../../lib/series";
 import SeriesGroup from "../../../components/series/SeriesGroup.astro";
@@ -112,7 +111,7 @@ const description =
           <div class="featured-image">
             {featured.image ? (
               <Image
-                src={`${CDN.IMAGES}${TYPE.BLOG}${featured.image}`}
+                src={featured.image}
                 alt={featured.title}
                 width={560}
                 height={420}

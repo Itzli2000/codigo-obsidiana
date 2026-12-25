@@ -6,7 +6,7 @@ updated: "2026-03-26T06:00:00.000Z"
 tags: ["astro", "strapi", "cms", "headless"]
 author: "Ariel Molina"
 readingTime: 5
-image: "cover.webp"
+image: "../../../assets/blog/cover.webp"
 draft: false
 ---
 

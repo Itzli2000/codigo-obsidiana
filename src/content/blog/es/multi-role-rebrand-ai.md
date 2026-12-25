@@ -7,7 +7,7 @@ tags: ["AI", "Architecture", "Methodology", "Rebrand 2026"]
 series: { id: "rebrand-2026", part: 7 }
 author: "Ariel Molina"
 readingTime: 10
-image: "multi-rol-ai.webp"
+image: "../../../assets/blog/multi-rol-ai.webp"
 draft: false
 ---
 "Asistencia intensiva de AI" es una frase que puede significar cualquier cosa. Puede querer decir que alguien usó ChatGPT para autocompletar comentarios en el código. Puede querer decir que un equipo de diez personas delegó la documentación al asistente. En este caso significa algo más específico: una persona, cuatro semanas, tres roles simultáneos, y un sistema de AI como interlocutor constante para análisis, redacción, arquitectura, y código.

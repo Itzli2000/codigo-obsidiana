@@ -6,7 +6,7 @@ updated: null
 tags: ["NestJS", "PostgreSQL", "API Design", "Backend Architecture", "TypeORM", "Security", "Case Study"]
 author: "Ariel Molina"
 readingTime: 8
-image: "Data-Flow-and-Theme-Configuration.webp"
+image: "../../../assets/blog/Data-Flow-and-Theme-Configuration.webp"
 draft: false
 ---
 

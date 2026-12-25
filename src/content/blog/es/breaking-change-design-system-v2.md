@@ -7,7 +7,7 @@ tags: ["TypeScript", "Frontend", "Architecture", "Rebrand 2026"]
 series: { id: "rebrand-2026", part: 5 }
 author: "Ariel Molina"
 readingTime: 10
-image: "breaking-change.webp"
+image: "../../../assets/blog/breaking-change.webp"
 draft: false
 ---
 El 11 de mayo de 2026 hicimos merge de un feature branch con 274 commits, 50+ PRs y cambios en 4 repositorios simultáneos. El paquete de tokens llegó a v2.0.0. El paquete de tema llegó a v2.0.0. La librería de componentes llegó a v2.0.0. Y un cuarto paquete de assets escaló de 1.0.0 a 1.1.0.
