@@ -185,7 +185,7 @@
       "activity": {
         "name": "Activity",
         "desc": "Energy, steps and sleep for the period you pick.",
-        "alt": "The Activity screen on a phone: three cards with daily energy, steps and sleep for the last 90 days."
+        "alt": "The Activity screen on a phone: two cards with daily energy and steps for the last 90 days."
       },
       "workouts": {
         "name": "Workouts",

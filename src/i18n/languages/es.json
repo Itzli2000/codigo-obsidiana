@@ -185,7 +185,7 @@
       "activity": {
         "name": "Actividad",
         "desc": "Energía, pasos y sueño del periodo que elijas.",
-        "alt": "Pantalla Actividad en el teléfono: tres tarjetas con el gasto diario, los pasos y el sueño de los últimos 90 días."
+        "alt": "Pantalla Actividad en el teléfono: dos tarjetas con el gasto diario y los pasos de los últimos 90 días."
       },
       "workouts": {
         "name": "Entrenos",
