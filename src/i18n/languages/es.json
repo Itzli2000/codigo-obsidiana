@@ -177,6 +177,75 @@
         "site": "Sitio estático",
         "siteSub": "codigo-obsidiana.dev"
       }
+    },
+    "tonalliTour": {
+      "caption": "Tres pantallas de Tonalli en el celular. Todos los datos son inventados.",
+      "region": "Tres pantallas de Tonalli. Desliza para verlas.",
+      "open": "Ver más grande",
+      "activity": {
+        "name": "Actividad",
+        "desc": "Energía, pasos y sueño del periodo que elijas.",
+        "alt": "Pantalla Actividad en el teléfono: tres tarjetas con el gasto diario, los pasos y el sueño de los últimos 90 días."
+      },
+      "workouts": {
+        "name": "Entrenos",
+        "desc": "El detalle que Health no enseña: cada ejercicio, sus series y su mejor marca.",
+        "alt": "Pantalla Entrenos en el teléfono: la sesión Pierna A abierta, con sus ejercicios, series y kilos."
+      },
+      "exercise": {
+        "name": "Un ejercicio",
+        "desc": "Cómo avanza la sentadilla, mes por mes.",
+        "alt": "Pantalla del ejercicio Sentadilla en el teléfono: récords y una gráfica de progresión de un año."
+      }
+    },
+    "tonalliSystemMap": {
+      "caption": "Cómo se conectan las piezas de Tonalli. Cada flecha sale de quien empieza: el teléfono manda, pero a Hevy hay que preguntarle.",
+      "desc": "Mapa de Tonalli. El teléfono manda los datos de Apple Health a la API. La API le pregunta a Hevy cada hora qué cambió. El archivo de la báscula se sube a mano, más o menos una vez al mes. La API guarda y lee en Postgres, y la web le pide a la API lo que dibuja.",
+      "health": {
+        "title": "Apple Health",
+        "sub": "pasos, sueño, energía, peso"
+      },
+      "hevy": {
+        "title": "Hevy",
+        "sub": "ejercicios, series, kilos"
+      },
+      "scale": {
+        "title": "Báscula",
+        "sub": "masa muscular y más"
+      },
+      "healthEdge": {
+        "title": "Manda",
+        "sub": "el teléfono, por su cuenta"
+      },
+      "hevyEdge": {
+        "title": "Pregunta",
+        "sub": "la API, cada hora"
+      },
+      "scaleEdge": {
+        "title": "A mano",
+        "sub": "un archivo, cada mes"
+      },
+      "api": {
+        "title": "API",
+        "sub": "NestJS, en Railway",
+        "does": "Limpia los datos, aplica las reglas y calcula."
+      },
+      "dbEdge": {
+        "title": "Guarda y lee",
+        "sub": ""
+      },
+      "webEdge": {
+        "title": "Pide",
+        "sub": "un periodo"
+      },
+      "db": {
+        "title": "Base de datos",
+        "sub": "Postgres, en Railway"
+      },
+      "web": {
+        "title": "Web",
+        "sub": "React, en Vercel"
+      }
     }
   }
 }
