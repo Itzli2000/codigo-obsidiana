@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.6.2] - 2026-12-25
+
+### Bug Fixes
+
+- **prose**: keep wide tables inside the page on phones (2ea2764)
+
+
 ## [3.6.1] - 2026-12-25
 
 ### Code Refactoring

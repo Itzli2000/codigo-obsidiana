@@ -2,7 +2,7 @@ import type { ImageMetadata } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { optimizeBodyImage } from "./images";
 import { assertValidSeries } from "./series";
-import { Marked, type TokenizerAndRendererExtension, type Tokens } from "marked";
+import { Marked, Renderer, type TokenizerAndRendererExtension, type Tokens } from "marked";
 
 function escapeAttr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -40,6 +40,11 @@ const markdown = new Marked({
       const attrs = { ...(optimized ?? { src: href }), alt: text, ...(title && { title }) };
       const html = Object.entries(attrs).map(([name, value]) => `${name}="${escapeAttr(value)}"`);
       return `<img ${html.join(" ")} loading="lazy" decoding="async">`;
+    },
+    /** A wide table scrolls inside its own box; the box is focusable so it also scrolls with the keyboard. */
+    table(token: Tokens.Table): string {
+      const label = token.header.map((cell) => cell.text.replace(/[`*]/g, "")).filter(Boolean).join(", ");
+      return `<div class="table-scroll" role="region" tabindex="0" aria-label="${escapeAttr(label)}">${Renderer.prototype.table.call(this, token)}</div>\n`;
     },
   },
 });
